@@ -350,4 +350,5 @@ def render_markdown(readiness: Readiness, *, inputs: list[str]) -> str:
 
 
 def write(readiness: Readiness, *, inputs: list[str], directory: Path) -> tuple[Path, Path]:
+    directory.mkdir(parents=True, exist_ok=True)
     return pages.write_page(directory / PAGE_NAME, render_markdown(readiness, inputs=inputs))

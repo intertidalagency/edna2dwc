@@ -49,3 +49,12 @@ def test_inspect_walks_a_directory_and_skips_hidden_files(run_cli, tmp_path):
     assert result.exit_code == 0
     reported = sorted(r["path"] for r in json.loads(result.render()))
     assert reported == [str(inputs / "documentation" / "notes.txt"), str(inputs / "table.csv")]
+
+
+def test_inspect_creates_a_missing_output_directory(run_cli, tmp_path):
+    output = tmp_path / "outputs" / "new-inspection"
+    result = run_cli(["inspect", str(INPUT_FIXTURES / "sample.tsv"), "-o", str(output)])
+    assert result.exit_code == 0
+    assert (output / "INSPECTION.md").is_file()
+    assert (output / "INSPECTION.html").is_file()
+    assert f"Wrote {output / 'INSPECTION.md'} and {output / 'INSPECTION.html'}." in result.render()

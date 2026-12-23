@@ -39,7 +39,7 @@ An R script, such as one that exports a phyloseq object to CSV, is recorded the 
 
 ## Before you write the script
 
-`edna2dwc inspect PATH...` names each file's format and what reads it, and writes `INSPECTION.md`. It reshapes nothing. A directory stands for every non-hidden file under it, and a `.csv.gz` or `.tsv.gz` is treated as its uncompressed form.
+`edna2dwc inspect PATH...` names each file's format and what reads it, and writes `INSPECTION.md`. It creates the output directory if it does not exist, and reshapes nothing. A directory stands for every non-hidden file under it, and a `.csv.gz` or `.tsv.gz` is treated as its uncompressed form.
 
 | Format | Read with |
 | --- | --- |

@@ -100,3 +100,14 @@ def test_a_column_name_with_a_line_break_stays_in_one_table_row():
     page = inspection_page.render_markdown(readiness, inputs=["data/"])
 
     assert "| `minimumDepthInMeters` | `samples.xlsx` | Samples | `Depth (m)` |" in page
+
+
+def test_write_creates_the_output_directory_including_parents(term_table, tmp_path):
+    result = _assess(term_table, "multisheet.xlsx")
+    directory = tmp_path / "outputs" / "new-inspection"
+
+    written = inspection_page.write(result, inputs=["data/"], directory=directory)
+
+    assert written == (directory / "INSPECTION.md", directory / "INSPECTION.html")
+    assert written[0].is_file()
+    assert written[1].is_file()
