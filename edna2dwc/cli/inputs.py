@@ -38,7 +38,7 @@ def inspect_cmd(
 
     Args:
         paths: Files or directories to inspect. A directory means every non-hidden file under it.
-        output_dir: Where to write INSPECTION.md and its HTML twin.
+        output_dir: Where to write INSPECTION.md and its HTML twin. Created if it does not exist.
         terms_table: A Darwin Core term table to use instead of the bundled one.
     """
     reports = [inspect.inspect_path(path) for path in _files_under(paths)]

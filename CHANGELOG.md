@@ -6,6 +6,10 @@ Semantic versioning here covers the CLI's commands and flags, and the files a pe
 
 ## [Unreleased]
 
+### Fixed
+
+- `inspect` creates the output directory, including missing parents, instead of failing with `FileNotFoundError` when it does not exist.
+
 ## [0.1.0] - 2026-10-21
 
 Initial release.
